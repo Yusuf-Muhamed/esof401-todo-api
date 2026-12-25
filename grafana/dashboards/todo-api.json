@@ -1,0 +1,33 @@
+{
+  "id": null,
+  "uid": "todo-api-esof401",
+  "title": "To-Do API - Youssef Mohamed - 20232022087",
+  "tags": ["ESOF401", "FastAPI", "Prometheus"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "HTTP Requests per Second",
+      "type": "timeseries",
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "sum(rate(todo_http_requests_total[1m])) by (endpoint)", "legendFormat": "{{endpoint}}", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "Average Response Time (seconds)",
+      "type": "timeseries",
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "sum(rate(todo_http_request_duration_seconds_sum[1m])) / sum(rate(todo_http_request_duration_seconds_count[1m]))", "legendFormat": "Average", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "title": "HTTP Errors",
+      "type": "stat",
+      "gridPos": {"h": 6, "w": 8, "x": 0, "y": 9},
+      "targets": [{"expr": "sum(todo_http_requests_total{status=~\\"4..|5..\\"})", "legendFormat": "Errors", "refId": "A"}]
+    }
+  ]
+}
