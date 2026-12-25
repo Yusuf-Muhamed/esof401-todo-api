@@ -27,7 +27,7 @@
       "title": "HTTP Errors",
       "type": "stat",
       "gridPos": {"h": 6, "w": 8, "x": 0, "y": 9},
-      "targets": [{"expr": "sum(todo_http_requests_total{status=~\\"4..|5..\\"})", "legendFormat": "Errors", "refId": "A"}]
+      "targets": [{"expr": "sum(todo_http_requests_total{status=~\"4..|5..\"})", "legendFormat": "Errors", "refId": "A"}]
     }
   ]
 }
